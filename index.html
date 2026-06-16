@@ -704,16 +704,7 @@ footer {
           <button class="opt-btn" id="opt-no" onclick="selectOpt('no')">Não poderei ir 😢</button>
         </div>
       </div>
-      <div class="form-group" id="countGroup">
-        <label class="form-label">Quantas pessoas (incluindo você)?</label>
-        <select id="guestCount" class="form-select">
-          <option value="1">Só eu</option>
-          <option value="2">2 pessoas</option>
-          <option value="3">3 pessoas</option>
-          <option value="4">4 pessoas</option>
-          <option value="5+">5 ou mais</option>
-        </select>
-      </div>
+      
       <button class="rsvp-submit" onclick="submitRSVP()">Enviar pelo WhatsApp →</button>
     </div>
 
@@ -773,7 +764,6 @@ function submitRSVP(){
   const notGoing=document.getElementById('opt-no').classList.contains('selected');
   if(!name){document.getElementById('guestName').style.borderColor='rgba(255,255,255,0.8)';document.getElementById('guestName').focus();return;}
   if(!going && !notGoing){alert('Por favor, confirme se vai comparecer.');return;}
-  const count=document.getElementById('guestCount').value;
   const msg = going
     ? `Olá! Sou ${name} e confirmo minha presença na festa de 15 anos da Marina Pietro! Seremos ${count} pessoa(s). 🥂🌸`
     : `Olá! Sou ${name}. Infelizmente não poderei comparecer à festa da Marina. 😢`;
